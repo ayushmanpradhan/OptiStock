@@ -1,200 +1,260 @@
-# 📦 Inventory Management – Stock Risk Prediction
+# 📦 OptiStock – Intelligent Inventory Management & Stock Risk Prediction
 
-An end-to-end Machine Learning project that predicts inventory stock status — **Stockout or Overstock** — using historical inventory-related features. The project includes data analysis, preprocessing, model training, evaluation, and an interactive Streamlit web application.
+**OptiStock** is a Machine Learning-powered inventory management application designed to predict inventory stock conditions and identify potential stockout and overstock risks. It uses historical inventory-related features and classification algorithms to support smarter, data-driven inventory decisions.
+
+The application is built using Python and Scikit-learn and deployed through Streamlit.
 
 ## 🚀 Live Application
 
-**[Launch Inventory Stock Risk Prediction App](https://p714-inventory-management.streamlit.app/)**
+**[Launch OptiStock](https://p714-inventory-management.streamlit.app/)**
 
-## 📌 Project Overview
+## 🎯 Project Objective
 
-Effective inventory management is important for businesses to avoid excess inventory and product shortages.
+The primary objective of OptiStock is to develop a predictive system that classifies inventory conditions into two categories:
 
-This project uses Machine Learning classification techniques to predict whether an inventory item is likely to experience:
+- **Stockout:** Identifies inventory that may become insufficient to meet expected demand.
+- **Overstock:** Identifies inventory that may exceed expected demand.
 
-- **Stockout:** Inventory may become insufficient to meet demand.
-- **Overstock:** Inventory levels may exceed demand.
+The project demonstrates how Machine Learning can be applied to inventory data to support inventory risk identification and decision-making.
 
-Users can enter inventory details through an interactive Streamlit application and receive a predicted stock status.
+## ✨ Key Features
 
-## 🎯 Project Objectives
+- Inventory stock condition prediction.
+- Identification of potential stockout and overstock risks.
+- Interactive Streamlit interface.
+- Data preprocessing and categorical encoding.
+- Comparison of multiple Machine Learning classification algorithms.
+- Hyperparameter tuning using GridSearchCV.
+- Model evaluation using classification metrics.
+- 5-fold cross-validation.
+- Optimized Logistic Regression model deployment.
 
-- Analyze inventory data using Exploratory Data Analysis (EDA).
-- Identify patterns and relationships among inventory features.
-- Perform data preprocessing and feature encoding.
-- Train and compare multiple Machine Learning classification models.
-- Optimize model performance using GridSearchCV.
-- Deploy the trained model using Streamlit.
+## 🛠️ Technologies & Tools
 
-## 📊 Dataset Information
-
-The project uses a Stock Risk Prediction Dataset containing:
-
-- **Total Records:** 5,000
-- **Total Features:** 10 input features
-- **Target Variable:** `stock_status`
-- **Problem Type:** Binary Classification
-
-### Input Features
-
-| Feature | Description |
-|---|---|
-| `current_stock` | Current available inventory |
-| `avg_daily_demand` | Average daily product demand |
-| `lead_time_days` | Supplier delivery lead time |
-| `reorder_point` | Inventory reorder threshold |
-| `sales_last_30_days` | Sales during the last 30 days |
-| `stock_turnover_ratio` | Inventory turnover ratio |
-| `forecast_error` | Difference between forecast and actual demand |
-| `season` | Seasonal category |
-| `item_category` | Product category |
-| `supplier_reliability` | Supplier reliability level |
-
-### Target Variable
-
-`stock_status`
-
-- `stockout`
-- `overstock`
-
-## 🔍 Exploratory Data Analysis (EDA)
-
-The dataset was explored to understand its structure, distributions, and relationships.
-
-EDA activities included:
-
-- Dataset shape and information analysis
-- Missing value and duplicate checks
-- Descriptive statistical analysis
-- Univariate and categorical feature analysis
-- Distribution plots and boxplots
-- Correlation heatmap
-- Outlier identification
-
-Identified outliers were retained because they could represent genuine inventory conditions.
-
-## ⚙️ Data Preprocessing
-
-The following preprocessing techniques were applied:
-
-- Ordinal Encoding for categorical input features.
-- Label Encoding for the target variable.
-- Stratified train-test split (70:30).
-- StandardScaler for numerical features.
-- Class balancing using `class_weight='balanced'`.
-
-## 🤖 Machine Learning Models
-
-The following classification algorithms were trained and compared:
-
-1. Logistic Regression
-2. Decision Tree Classifier
-3. Random Forest Classifier
-4. Support Vector Classifier (SVC)
-
-### Hyperparameter Tuning
-
-GridSearchCV with 5-fold cross-validation was used to optimize the Logistic Regression model.
-
-The selected model was saved for deployment using Joblib.
-
-## 📈 Model Evaluation
-
-The tuned Logistic Regression model reported the following test-set results:
-
-| Evaluation Metric | Score |
-|---|---:|
-| Accuracy | 99.60% |
-| Stockout Precision | 95.80% |
-| Stockout Recall | 100.00% |
-| Stockout F1-Score | 97.86% |
-
-The high stockout recall indicates that the model correctly identified all stockout cases in the reported test set.
-
-*Note: These are the notebook's reported results. Further validation with leakage-free preprocessing and independent data is recommended before real-world business use.*
-
-## 🖥️ Streamlit Application
-
-The project is deployed as an interactive web application using Streamlit.
-
-### Application Features
-
-- Enter numerical inventory information.
-- Select seasonal and product-related categories.
-- Predict inventory stock status.
-- View whether the predicted result is Stockout Risk or Overstock.
-
-🔗 **Live Demo:** https://p714-inventory-management.streamlit.app/
-
-## 🛠️ Technologies Used
-
-| Category | Tools |
+| Category | Technologies |
 |---|---|
 | Programming Language | Python |
-| Data Analysis | Pandas, NumPy |
+| Data Manipulation | Pandas, NumPy |
 | Data Visualization | Matplotlib, Seaborn |
 | Machine Learning | Scikit-learn |
 | Model Optimization | GridSearchCV |
-| Model Serialization | Joblib |
-| Web Application | Streamlit |
+| Model Persistence | Joblib |
+| Web Framework | Streamlit |
+| Development Environment | Jupyter Notebook |
 
-## 📁 Project Structure
+## 📊 Dataset Overview
+
+The dataset used for this project contains:
+
+- **Total Records:** 5,000
+- **Total Features:** 11
+- **Problem Type:** Binary Classification
+- **Target Variable:** `stock_status`
+
+The dataset includes inventory-related numerical and categorical features.
+
+### Feature Description
+
+| Feature | Description |
+|---|---|
+| current_stock | Available inventory quantity |
+| avg_daily_demand | Average daily product demand |
+| lead_time_days | Supplier delivery lead time |
+| reorder_point | Inventory reorder threshold |
+| sales_last_30_days | Sales quantity over the last 30 days |
+| stock_turnover_ratio | Inventory turnover ratio |
+| forecast_error | Difference in demand forecasting |
+| season | Seasonal classification |
+| item_category | Product category |
+| supplier_reliability | Supplier reliability level |
+| stock_status | Target classification |
+
+## 🔍 Project Workflow
+
+### 1. Data Loading & Understanding
+- Loaded the inventory dataset.
+- Examined dataset dimensions and data types.
+- Analyzed feature distributions and target variable.
+
+### 2. Exploratory Data Analysis (EDA)
+- Analyzed numerical and categorical features.
+- Studied inventory patterns and distributions.
+- Explored relationships between features and stock conditions.
+- Visualized relevant patterns using Matplotlib and Seaborn.
+
+### 3. Data Preprocessing
+- Prepared the dataset for Machine Learning.
+- Encoded categorical variables using Ordinal Encoding.
+- Prepared the target variable using Label Encoding.
+- Separated input features and target variable.
+
+### 4. Model Development
+
+Implemented and compared the following classification algorithms:
+
+- Logistic Regression
+- Decision Tree Classifier
+- Random Forest Classifier
+- Support Vector Classifier (SVC)
+
+### 5. Hyperparameter Tuning
+- Applied GridSearchCV to optimize Logistic Regression.
+- Used 5-fold cross-validation.
+- Compared model performance to identify the best-performing configuration.
+
+### 6. Model Evaluation
+Evaluated the models using:
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Classification Report
+- Confusion Matrix
+
+### 7. Model Deployment
+- Saved the trained model using Joblib.
+- Saved the preprocessing encoders.
+- Developed an interactive Streamlit application.
+- Deployed the application using Streamlit Community Cloud.
+
+## 📈 Model Performance
+
+The following results were obtained during model comparison:
+
+| Machine Learning Model | Accuracy |
+|---|---:|
+| Logistic Regression | 98.20% |
+| Decision Tree | 99.20% |
+| Random Forest | 99.27% |
+| Support Vector Classifier | 98.87% |
+| Tuned Logistic Regression | **99.60%** |
+
+### Best Performing Model
+
+**Tuned Logistic Regression**
+
+Reported evaluation metrics:
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 99.60% |
+| Precision | 95.80% |
+| Recall | 100% |
+| F1-Score | 97.86% |
+
+The tuned Logistic Regression model was selected for deployment based on the evaluation results.
+
+## 🖥️ Application Interface
+
+OptiStock provides an interactive interface where users can enter inventory details, including:
+
+- Current stock
+- Average daily demand
+- Lead time
+- Reorder point
+- Recent sales
+- Stock turnover ratio
+- Forecast error
+- Season
+- Item category
+- Supplier reliability
+
+After entering the details, users can generate a prediction to identify the inventory stock condition.
+
+## 📂 Project Structure
 
 ```text
-P714-Inventory-Management/
+OptiStock/
 │
 ├── app.py
+├── Inventory_Management.ipynb
+│
 ├── model.pkl
 ├── ordinal_encoder.pkl
 ├── label_encoder.pkl
+│
 ├── requirements.txt
-├── Inventory_Management.ipynb
 └── README.md
 ```
 
-## 💻 Run Locally
+## ⚙️ Installation & Usage
 
-### 1. Clone the repository
+Follow these steps to run OptiStock locally.
 
-```bash
-git clone <your-github-repository-url>
-```
-
-### 2. Navigate to the project directory
+### 1. Clone the Repository
 
 ```bash
-cd P714-Inventory-Management
+git clone https://github.com/ayushmanpradhan/OptiStock.git
 ```
 
-### 3. Install dependencies
+### 2. Navigate to the Project Directory
+
+```bash
+cd OptiStock
+```
+
+### 3. Create a Virtual Environment (Optional)
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the Streamlit application
+### 5. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+The application will open in your default browser.
 
-## 🔮 Future Improvements
+## 🌐 Deployment
 
-- Improve model validation with leakage-free preprocessing pipelines.
-- Add prediction probability and confidence information.
-- Integrate real-time inventory data.
-- Develop inventory monitoring dashboards.
-- Explore demand forecasting and automated reorder recommendations.
+OptiStock is deployed using **Streamlit Community Cloud**.
 
-## 👨‍💻 Project Information
+- **Live Application:** https://p714-inventory-management.streamlit.app/
+- **GitHub Repository:** https://github.com/ayushmanpradhan/OptiStock
 
-**Project:** P714 – Inventory Management / Stock Risk Prediction  
-**Domain:** Data Science & Machine Learning  
-**Project Type:** End-to-End Machine Learning Classification  
-**Deployment:** Streamlit Community Cloud
+## 🎓 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Exploratory Data Analysis and data preprocessing.
+- Feature encoding and preparation.
+- Building and comparing classification models.
+- Hyperparameter optimization using GridSearchCV.
+- Evaluating models using classification metrics.
+- Saving and deploying Machine Learning models.
+- Building interactive applications using Streamlit.
+
+## 👨‍💻 Author
+
+**Ayushman Pradhan**
+
+B.Tech – Computer Science Engineering (AI & ML)
+
+- **GitHub:** [ayushmanpradhan](https://github.com/ayushmanpradhan)
+- **LinkedIn:** [Ayushman Pradhan](https://www.linkedin.com/)
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository and try the live application.
+⭐ If you find this project interesting, consider giving the repository a star!
+
+*OptiStock – Smarter Inventory Decisions Through Machine Learning.*
