@@ -10,6 +10,13 @@ st.set_page_config(
     layout="centered"
 )
 
+st.title("📦 OptiStock")
+
+st.write(
+    "Intelligent Inventory Management & "
+    "Machine Learning-Based Stock Risk Prediction."
+)
+
 # Load trained model and encoders
 model = joblib.load("model.pkl")
 oe = joblib.load("ordinal_encoder.pkl")
